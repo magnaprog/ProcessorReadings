@@ -12,11 +12,11 @@ A macOS driver for the ASUS ZenBook Pro Duo 15 OLED UX582LR. It gives programs t
 
 Ask for them by name. They are not in the list `ioreg` prints.
 
-## What Intel Power Gadget read
+Intel Power Gadget has a driver of its own, which lets any program read and write the processor's registers and map all physical memory. Intel ended the tool and recommends removing it ([INTEL-SA-01037](https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-01037.html)). This driver only reads a fixed list of registers. [PowerGadget](https://github.com/magnaprog/PowerGadget) turns them into watts, clocks, and temperatures.
 
-Intel Power Gadget has a driver of its own, which lets any program read and write the processor's registers and map all physical memory. Intel ended the tool and recommends removing it ([INTEL-SA-01037](https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-01037.html)). ProcessorReadings gives programs the values and nothing else: the list of registers is fixed, and nobody can write one.
+## Registers
 
-macOS itself gives every program the energy counters and the cycles of each thread. The rest is in `ProcessorRegisters`, 139 numbers of 64 bits. Every reading interrupts all threads for about a quarter of a millisecond, or for up to 5 ms if the cores have to wake first. Programs that ask within 10 ms get the same reading.
+`ProcessorRegisters` holds 139 numbers of 64 bits. Each reading interrupts all threads for about a quarter of a millisecond, or for up to 5 ms if the cores have to wake first. Programs that ask within 10 ms get the same reading.
 
 | Number | Register | What it holds |
 |---|---|---|
@@ -34,18 +34,15 @@ macOS itself gives every program the energy counters and the cycles of each thre
 | 11 + 2 n | `0x19C` | Temperature of thread n, like number 1. Both threads of a core share a sensor. |
 | 12 + 2 n | see 10 | Clock macOS asked for on thread n |
 
-They are described in Intel's [manual](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html) (volume 4) and [datasheet](https://cdrdv2-public.intel.com/615212/615212-003.pdf) (volume 2). [Our library](https://github.com/magnaprog/PowerGadget) takes the place of Intel's and turns all this into watts, clocks and temperatures.
+Intel's [manual](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html) (volume 4) and [datasheet](https://cdrdv2-public.intel.com/615212/615212-003.pdf) (volume 2) describe them. macOS itself gives programs the energy counters and the cycles of each thread.
 
-iStat Menus 6 looks for Intel's driver class before it asks the library for the clocks. An empty class with that name is there for it. Intel's own driver cannot load beside it.
+iStat Menus 6 looks for Intel's driver class before it asks for the clocks, so the driver has an empty class with that name. Intel's own driver cannot load beside it.
 
 ## Install
 
-The built driver is part of the [UX582 EFI](https://github.com/magnaprog/ASUS-ZenBook-Pro-Duo-15-OLED-UX582-Hackintosh). To use it in another EFI for this laptop:
+The driver is part of the [UX582 EFI](https://github.com/magnaprog/ASUS-ZenBook-Pro-Duo-15-OLED-UX582-Hackintosh). To use it in another EFI for this laptop, put `ProcessorReadings.kext` into `EFI/OC/Kexts` and add it to `Kernel > Add` in `config.plist`, after AsusSMC, with `MinKernel` 22.0.0 and `MaxKernel` 25.99.99.
 
-1. Put `ProcessorReadings.kext` into `EFI/OC/Kexts`.
-2. Add it to `Kernel > Add` in `config.plist`, after AsusSMC, with `MinKernel` 22.0.0 and `MaxKernel` 25.99.99.
-
-It runs on macOS Tahoe 26.7.5 with BIOS 305. On Ventura only an earlier version was tried. macOS 14 and 15 are untested.
+Tested on macOS Tahoe 26.7.5 with BIOS 305. On Ventura only an earlier version was tried. macOS 14 and 15 are untested.
 
 ## Build
 
@@ -55,6 +52,6 @@ Get [MacKernelSDK](https://github.com/acidanthera/MacKernelSDK) and Apple's comm
 SDK=/path/to/MacKernelSDK bash build.sh
 ```
 
-## License
+## License and disclaimer
 
-[GNU GPL v3](LICENSE)
+[GNU GPL v3](LICENSE), without any warranty. You use it at your own risk. This is an independent project, which ASUS, Intel, and Apple did not make or approve.

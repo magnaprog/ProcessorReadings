@@ -1,3 +1,5 @@
+<img src="images/icon.svg" width="128" height="128" alt="ProcessorReadings icon">
+
 # ProcessorReadings
 
 A macOS driver for the ASUS ZenBook Pro Duo 15 OLED UX582LR. It gives programs the processor values that Intel Power Gadget used to read.

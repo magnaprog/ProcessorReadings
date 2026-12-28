@@ -14,6 +14,11 @@ Ask for them by name. They are not in the list `ioreg` prints.
 
 Intel Power Gadget has a driver of its own, which lets any program read and write the processor's registers and map all physical memory. Intel ended the tool and recommends removing it ([INTEL-SA-01037](https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-01037.html)). This driver only reads a fixed list of registers. [PowerGadget](https://github.com/magnaprog/PowerGadget) turns them into watts, clocks, and temperatures.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/readings-dark.svg">
+  <img alt="ProcessorReadings reads the processor's temperatures, limits, and requested clocks. PowerGadget combines them with the energy and cycles from the macOS kernel, and gives the results to iStat Menus and PowerLog." src="images/readings.svg">
+</picture>
+
 ## Registers
 
 `ProcessorRegisters` holds 139 numbers of 64 bits. Each reading interrupts all threads for about a quarter of a millisecond, or for up to 5 ms if the cores have to wake first. Programs that ask within 10 ms get the same reading.

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Kevin Lee. Licensed under the GNU GPL v3. See LICENSE.
+
 // Readings of the processor and the graphics unit that macOS does not offer itself.
 #include "Firmware.h"
 #include "Graphics.h"
